@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\Dell\\Documents\\Varsity(2025)\\PROG6212\\Projects\\ContractMonthlyClaimSystem\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{E820EF9E-5AED-4BB1-9049-A2F041DF6D9A}|ContractMonthlyClaimSystem\\ContractMonthlyClaimSystem.csproj|c:\\users\\dell\\documents\\varsity(2025)\\prog6212\\projects\\contractmonthlyclaimsystem\\contractmonthlyclaimsystem\\views\\claim\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E820EF9E-5AED-4BB1-9049-A2F041DF6D9A}|ContractMonthlyClaimSystem\\ContractMonthlyClaimSystem.csproj|solutionrelative:contractmonthlyclaimsystem\\views\\claim\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E820EF9E-5AED-4BB1-9049-A2F041DF6D9A}|ContractMonthlyClaimSystem\\ContractMonthlyClaimSystem.csproj|c:\\users\\dell\\documents\\varsity(2025)\\prog6212\\projects\\contractmonthlyclaimsystem\\contractmonthlyclaimsystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{E820EF9E-5AED-4BB1-9049-A2F041DF6D9A}|ContractMonthlyClaimSystem\\ContractMonthlyClaimSystem.csproj|solutionrelative:contractmonthlyclaimsystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -23,6 +27,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Dell\\Documents\\Varsity(2025)\\PROG6212\\Projects\\ContractMonthlyClaimSystem\\ContractMonthlyClaimSystem\\Views\\Claim\\Index.cshtml",
+              "RelativeDocumentMoniker": "ContractMonthlyClaimSystem\\Views\\Claim\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Dell\\Documents\\Varsity(2025)\\PROG6212\\Projects\\ContractMonthlyClaimSystem\\ContractMonthlyClaimSystem\\Views\\Claim\\Index.cshtml",
+              "RelativeToolTip": "ContractMonthlyClaimSystem\\Views\\Claim\\Index.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAuwFUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-17T19:46:50.35Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\Dell\\Documents\\Varsity(2025)\\PROG6212\\Projects\\ContractMonthlyClaimSystem\\ContractMonthlyClaimSystem\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "ContractMonthlyClaimSystem\\Views\\Shared\\_Layout.cshtml",
@@ -35,7 +52,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "CreateClaimViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Dell\\Documents\\Varsity(2025)\\PROG6212\\Projects\\ContractMonthlyClaimSystem\\ContractMonthlyClaimSystem\\Models\\ViewModels\\CreateClaimViewModel.cs",
               "RelativeDocumentMoniker": "ContractMonthlyClaimSystem\\Models\\ViewModels\\CreateClaimViewModel.cs",
@@ -43,8 +60,7 @@
               "RelativeToolTip": "ContractMonthlyClaimSystem\\Models\\ViewModels\\CreateClaimViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-17T18:48:16.476Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-17T18:48:16.476Z"
             }
           ]
         }
