@@ -1,5 +1,42 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+	ViewData["Title"] = "Approvals";
 }
+
+<div class="container mt-4">
+	<h2>Claims Requiring Your Approval</h2>
+
+	<ul class="nav nav-tabs" id="myTab" role="tablist">
+		<li class="nav-item" role="presentation">
+			<button class="nav-link active" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button" role="tab">Pending (2)</button>
+		</li>
+		<li class="nav-item" role="presentation">
+			<button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab">Approval History</button>
+		</li>
+	</ul>
+
+	<div class="tab-content" id="myTabContent">
+		<div class="tab-pane fade show active" id="pending" role="tabpanel">
+			<div class="list-group mt-3">
+				<a asp-controller="Approval" asp-action="Review" asp-route-id="101" class="list-group-item list-group-item-action">
+					<div class="d-flex w-100 justify-content-between">
+						<h5 class="mb-1">Dr. Emily Smith - October 2023</h5>
+						<small class="text-muted">Submitted: 25 Oct 2023</small>
+					</div>
+					<p class="mb-1"><strong>Total:</strong> 40.5 hours | R 12,150.00</p>
+					<small class="text-muted"><strong>Status:</strong> <span class="badge bg-info">Awaiting Manager Approval</span></small>
+					<small class="text-muted"><strong>Documents:</strong> 2 files attached</small>
+				</a>
+				<a asp-controller="Approval" asp-action="Review" asp-route-id="102" class="list-group-item list-group-item-action">
+					<div class="d-flex w-100 justify-content-between">
+						<h5 class="mb-1">Mr. John Doe - October 2023</h5>
+						<small class="text-muted">Submitted: 26 Oct 2023</small>
+					</div>
+					<p class="mb-1"><strong>Total:</strong> 32.0 hours | R 9,600.00</p>
+					<small class="text-muted"><strong>Status:</strong> <span class="badge bg-warning">Awaiting Coordinator Approval</span></small>
+					<small class="text-muted"><strong>Documents:</strong> 1 file attached</small>
+				</a>
+			</div>
+		</div>
+		<div class="tab-pane fade" id="history" role="tabpanel">...</div>
+	</div>
+</div>

@@ -1,8 +1,218 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Dashboard Cards -->
+<div class="dashboard-cards">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Total Claims</div>
+            <div class="card-icon" style="background-color: #e3f2fd; color: #1976d2;">
+                <i class="fas fa-file-alt"></i>
+            </div>
+        </div>
+        <div class="card-value">24</div>
+        <div class="card-change" style="color: #2ecc71;">
+            <i class="fas fa-arrow-up"></i> 12% from last month
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Pending Approval</div>
+            <div class="card-icon" style="background-color: #fff8e1; color: #ff8f00;">
+                <i class="fas fa-clock"></i>
+            </div>
+        </div>
+        <div class="card-value">5</div>
+        <div class="card-change" style="color: #e74c3c;">
+            <i class="fas fa-arrow-down"></i> 3 from last week
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Approved</div>
+            <div class="card-icon" style="background-color: #e8f5e9; color: #388e3c;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+        </div>
+        <div class="card-value">18</div>
+        <div class="card-change" style="color: #2ecc71;">
+            <i class="fas fa-arrow-up"></i> 5 from last week
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Total Amount</div>
+            <div class="card-icon" style="background-color: #f3e5f5; color: #7b1fa2;">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+        </div>
+        <div class="card-value">R 42,560</div>
+        <div class="card-change" style="color: #2ecc71;">
+            <i class="fas fa-arrow-up"></i> 8% from last month
+        </div>
+    </div>
 </div>
+
+<!-- Status Cards -->
+<div class="status-cards">
+    <div class="status-card pending">
+        <div class="status-header">
+            <div class="status-title">Pending Approval</div>
+            <div class="status-count">5</div>
+        </div>
+        <ul class="status-list">
+            <li>
+                <div>October 2023 Claim</div>
+                <div class="badge badge-warning">Pending Review</div>
+            </li>
+            <li>
+                <div>Travel Expenses September</div>
+                <div class="badge badge-info">With Coordinator</div>
+            </li>
+            <li>
+                <div>Research Materials</div>
+                <div class="badge badge-info">With Manager</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="status-card approved">
+        <div class="status-header">
+            <div class="status-title">Approved Claims</div>
+            <div class="status-count">18</div>
+        </div>
+        <ul class="status-list">
+            <li>
+                <div>September 2023 Claim</div>
+                <div class="badge badge-success">Approved</div>
+            </li>
+            <li>
+                <div>August 2023 Claim</div>
+                <div class="badge badge-success">Paid</div>
+            </li>
+            <li>
+                <div>Conference Expenses</div>
+                <div class="badge badge-success">Approved</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="status-card rejected">
+        <div class="status-header">
+            <div class="status-title">Rejected Claims</div>
+            <div class="status-count">1</div>
+        </div>
+        <ul class="status-list">
+            <li>
+                <div>July 2023 Additional</div>
+                <div class="badge badge-danger">Rejected</div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Recent Claims Table -->
+<div class="table-container">
+    <div class="table-header">
+        <div class="table-title">Recent Claims</div>
+        <button class="btn btn-primary btn-sm">
+            <i class="fas fa-download"></i> Export
+        </button>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Claim ID</th>
+                <th>Period</th>
+                <th>Hours</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CLM-2023-010</td>
+                <td>October 2023</td>
+                <td>40</td>
+                <td>R 12,400</td>
+                <td><span class="badge badge-warning">Pending Review</span></td>
+                <td>
+                    <button class="btn btn-primary btn-sm">View</button>
+                    <button class="btn btn-sm" style="background: #e0e0e0;">Edit</button>
+                </td>
+            </tr>
+            <tr>
+                <td>CLM-2023-009</td>
+                <td>September 2023</td>
+                <td>38</td>
+                <td>R 11,780</td>
+                <td><span class="badge badge-success">Approved</span></td>
+                <td>
+                    <button class="btn btn-primary btn-sm">View</button>
+                </td>
+            </tr>
+            <tr>
+                <td>CLM-2023-008</td>
+                <td>August 2023</td>
+                <td>42</td>
+                <td>R 13,020</td>
+                <td><span class="badge badge-success">Paid</span></td>
+                <td>
+                    <button class="btn btn-primary btn-sm">View</button>
+                </td>
+            </tr>
+            <tr>
+                <td>CLM-2023-007</td>
+                <td>July 2023</td>
+                <td>35</td>
+                <td>R 10,850</td>
+                <td><span class="badge badge-success">Paid</span></td>
+                <td>
+                    <button class="btn btn-primary btn-sm">View</button>
+                </td>
+            </tr>
+            <tr>
+                <td>CLM-2023-006</td>
+                <td>June 2023</td>
+                <td>40</td>
+                <td>R 12,400</td>
+                <td><span class="badge badge-success">Paid</span></td>
+                <td>
+                    <button class="btn btn-primary btn-sm">View</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-tabs li');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    navItems.forEach(navItem => navItem.classList.remove('active'));
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                });
+            });
+
+            // Simulate loading animation for dashboard cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = 1;
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+}
