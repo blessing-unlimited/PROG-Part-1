@@ -1,5 +1,124 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model ContractMonthlyClaimSystem.Models.ViewModels.CreateClaimViewModel
 @{
+    ViewData["Title"] = "Submit Claim";
+}
+
+<form asp-action="Create" asp-controller="Claim" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label for="claimMonth" class="form-label">Claim Period</label>
+        <select class="form-select" id="claimMonth" name="ClaimMonth" required>
+            <option value="">-- Select Month --</option>
+            <option value="10" @(Model.ClaimMonth == 10 ? "selected" : "")>October 2023</option>
+            <option value="11" @(Model.ClaimMonth == 11 ? "selected" : "")>November 2023</option>
+        </select>
+    </div>
+
+    <h4>Claim Items</h4>
+    <table class="table" id="itemsTable">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Hours Worked</th>
+                <th>Description</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @for (var i = 0; i < Model.Items.Count; i++)
+        {
+            <tr>
+                <td><input type="date" class="form-control" name="Items[@i].Date" value="@(Model.Items[i].Date?.ToString("yyyy-MM-dd") ?? "")"></td>
+                <td><input type="number" step="0.5" class="form-control item-hours" name="Items[@i].Hours" value="@(Model.Items[i].Hours?.ToString() ?? "")"></td>
+                <td><input type="text" class="form-control" name="Items[@i].Description" placeholder="e.g., Lecture on Module X" value="@Model.Items[i].Description"></td>
+                <td><button type="button" class="btn btn-danger btn-sm remove-row">Remove</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <button type="button" id="addItemButton" class="btn btn-secondary mb-3">+ Add Item</button>
+
+    <div class="mb-3">
+        <label class="form-label"><strong>Total Calculated: </strong> <span id="totalHours">0.0</span> hours</label>
+        <label class="form-label ms-3"><strong>Total Amount: </strong> R <span id="totalAmount">0.00</span></label>
+        <input type="hidden" name="TotalHours" id="TotalHoursField" value="0" />
+        <input type="hidden" name="TotalAmount" id="TotalAmountField" value="0" />
+    </div>
+
+    <div class="mb-3">
+        <label for="supportingDocuments" class="form-label">Upload Supporting Documents (Timesheets, Certificates, etc.)</label>
+        <input class="form-control" type="file" id="supportingDocuments" name="UploadedFiles" multiple>
+        <div class="form-text">You can select multiple PDF, JPEG, or PNG files.</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Claim for Approval</button>
+</form>
+
+@section Scripts {
+<script>
+    (function () {
+        const ratePerHour = 300; // adjust to your rate if needed
+        const itemsTableBody = document.querySelector('#itemsTable tbody');
+        const addItemButton = document.getElementById('addItemButton');
+        const totalHoursSpan = document.getElementById('totalHours');
+        const totalAmountSpan = document.getElementById('totalAmount');
+        const totalHoursField = document.getElementById('TotalHoursField');
+        const totalAmountField = document.getElementById('TotalAmountField');
+
+        function recalc() {
+            let totalHours = 0;
+            document.querySelectorAll('.item-hours').forEach(input => {
+                const val = parseFloat(input.value);
+                if (!isNaN(val)) totalHours += val;
+            });
+            const totalAmount = totalHours * ratePerHour;
+
+            totalHoursSpan.textContent = totalHours.toFixed(1);
+            totalAmountSpan.textContent = totalAmount.toFixed(2);
+            totalHoursField.value = totalHours.toString();
+            totalAmountField.value = totalAmount.toString();
+        }
+
+        function wireRowEvents(tr) {
+            const hoursInput = tr.querySelector('.item-hours');
+            if (hoursInput) hoursInput.addEventListener('input', recalc);
+            const removeBtn = tr.querySelector('.remove-row');
+            if (removeBtn) {
+                removeBtn.addEventListener('click', () => {
+                    tr.remove();
+                    recalc();
+                    renumberNames();
+                });
+            }
+        }
+
+        function renumberNames() {
+            const rows = itemsTableBody.querySelectorAll('tr');
+            rows.forEach((tr, idx) => {
+                tr.querySelectorAll('input').forEach(input => {
+                    if (input.name.includes('Items[')) {
+                        input.name = input.name.replace(/Items\[\d+\]/, `Items[${idx}]`);
+                    }
+                });
+            });
+        }
+
+        addItemButton.addEventListener('click', () => {
+            const idx = itemsTableBody.querySelectorAll('tr').length;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="date" class="form-control" name="Items[${idx}].Date"></td>
+                <td><input type="number" step="0.5" class="form-control item-hours" name="Items[${idx}].Hours"></td>
+                <td><input type="text" class="form-control" name="Items[${idx}].Description" placeholder="e.g., Lecture on Module X"></td>
+                <td><button type="button" class="btn btn-danger btn-sm remove-row">Remove</button></td>
+            `;
+            itemsTableBody.appendChild(tr);
+            wireRowEvents(tr);
+        });
+
+        itemsTableBody.querySelectorAll('tr').forEach(wireRowEvents);
+        recalc();
+    })();
+</script>
 }
